@@ -9,7 +9,7 @@ The client side library plugs into your server side application. The following A
 ## Init
 To use the API, first create an UserInfuser class object which takes your account email and an API key (API keys are given out once you create an account).
 
-```
+```python
 userinfuser = UserInfuser(account_email, api_key);
 ```
 
@@ -18,7 +18,7 @@ By default, most calls are asynchronous (but you can optionally enable only sync
 ## Users
 Whenever a user logs in or signs up on your site you should call the update\_user function. This function needs a unique identifier for each user. Optionally, it takes the name which shows up on the leaderboard. You can use anything for the identifier but for the optional name be wary of making it their email address or full name due to privacy reasons.
 
-```
+```html
 //registering it this way makes them show up as Anonymous on the leaderboard
 userinfuser.update_user("raj@testmail.com");
 
@@ -30,14 +30,14 @@ userinfuser.update_user("raj@testmail.com", "Raj", "http://nlake44.posterous.com
 
 ## Awarding Points
 Give points to a user by:
-```
+```html
 userinfuser.award_points("raj@testemail.com", 10, "the reason why");
 ```
 The reason why you awarded the points is optional, but if you have enabled notification of points, then you may want to say why they got the points. You can also give negative points for bad behavior.
 
 ## Awarding Badges
 To award a badge:
-```
+```html
 userinfuser.award_badge("raj@testemail.com", "badgetheme-badgename-private");
 
 or
@@ -55,7 +55,7 @@ The get\_widget function returns iframes which you embed into your website. Curr
   * milestones
 
 To get a widget:
-```
+```html
 userinfuser.get_widget("raj@testemail.com", "trophy_case", 500, 300);
 ```
 
@@ -64,7 +64,7 @@ The last two arguments are the height and width. They will always override the d
 ## Badge Points
 There are badges you can award only after a user has done a certain number of actions. Once the required number of badge points are attained, the badge is unlocked, and the user is notified.
 To award badge points:
-```
+```html
 userinfuser.award_badge_points("raj@testemail.com", "mytheme-comments-private", 1, 100, "reason why", "http://link-for-badge.com");
 
 or
@@ -90,7 +90,7 @@ Ruby can be installed with the following command:
 The java and python client tools both work for Google App Engine applications.
 
 ## Python
-```
+```python
 class UserInfuser()
   def __init__(self, account, api_key)
   
@@ -117,7 +117,7 @@ class UserInfuser()
   def only_sync_calls(self)
 ```
 ### Examples
-```
+```python
 ui = UserInfuser("test@userinfuser.com", "123-456-789")
 
 ui.award_badge(current_user_email, "theme-badgename-private")
@@ -137,7 +137,7 @@ self.response.out.write(trophy_case_widget)
 
 ```
 ## PHP
-```
+```php
 Class UserInfuser($account, $api_key)
 
 public function get_user_data($user_id)
@@ -163,7 +163,7 @@ public function enable_local_testing()
 public function only_sync_calls()
 ```
 ### Examples
-```
+```php
 $ui = new UserInfuser("test@userinfuser.com", "123-456-789");
 $ui->award_badge($current_user_email, "theme-badgename-private");
 $ui->award_points($current_user_email, 10);
@@ -181,7 +181,7 @@ print($trophy_case_widget);
 
 ```
 ## Java
-```
+```java
 // Constructor
 public UserInfuser(final String accountId, final String apiKey)
 
@@ -209,7 +209,7 @@ See http://rubydoc.info/gems/userinfuser/0.9.0/UserInfuser for the  documentatio
 
 It exposes the following API:
 
-```
+```ruby
 class UserInfuser
   def initialize(account, api_key, debug=false, local=false, encrypt=true, sync_all=false)
 
@@ -228,7 +228,7 @@ class UserInfuser
   def get_widget(user_id, widget_type, height=500, width=300)
 ```
 ### Examples
-```
+```ruby
 require 'rubygems'
 require 'userinfuser'
 
@@ -252,7 +252,7 @@ puts trophy_case_widget
 ```
 # REST or HOWTO for Other Languages
 Let's take a look at some client side code and how requests are made:
-```
+```python
 def update_user(self, user_id, user_name="", link_to_profile="", link_to_profile_img=""):
     argsdict = {"apikey":self.api_key,
                "userid":user_id,
@@ -279,7 +279,7 @@ This is the python client code for making updates for users. The arguments are d
 
 ## Rendering Widgets
 For getting the widgets here is the python client code:
-```
+```python
 def get_widget(self, user_id, widget_type, height=500, width=300):
     if widget_type not in ui_constants.VALID_WIDGETS:
       raise ui_errors.UnknownWidget()
@@ -294,7 +294,7 @@ def get_widget(self, user_id, widget_type, height=500, width=300):
 Here we see the call returns a string which can be embedded into your website. If the widget is the notifier, it returns a special div wrapped around the iframe to set the zindex and positioning. There is a call to prefetch the widget which is a call to the service to make sure the widget is ready to serve in memcache when the user asks for the widget.
 # Troubleshooting
 Each client library has a debug mode and also synchronous option. If for some reason you are not seeing your desired result, it is recommended you enabled both debug output and synchronous calls. By default both of these are turned off for production service.
-```
+```python
 from userinfuser.ui_api import UserInfuser
 
 ui = UserInfuser("raj@cloudcaptive.com", "MY-API-KEY-HERE", sync_all=True, debug=True)
